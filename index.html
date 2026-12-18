@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en" data-host-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mlllosvn osint</title>
+<meta name="description" content="mlllosvn osint: a hand-built index of free OSINT tools, Google dorking playbooks, and a dork builder. No accounts, no paywalls.">
+<meta name="theme-color" content="#0a0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a09'/%3E%3Cellipse cx='16' cy='15' rx='8' ry='11' fill='none' stroke='%23a6a39b'/%3E%3Cpath d='M9 27h14' stroke='%23a6a39b'/%3E%3Ctext x='16' y='20' font-family='Georgia,serif' font-style='italic' font-size='14' font-weight='700' text-anchor='middle' fill='%23efede7'%3EM%3C/text%3E%3C/svg%3E">
+<style id="app-style">
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0a0a09;
+  --bg-2:#111110;
+  --bg-3:#181816;
+  --bg-4:#202020;
+  --line:#2b2b27;
+  --line-2:#3e3e38;
+  --ink:#efede7;
+  --ink-2:#a6a39b;
+  --ink-3:#74716a;
+  --pure:#ffffff;
+  --display:"Cinzel","Trajan Pro",Georgia,"Times New Roman",serif;
+  --body:"EB Garamond",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M0 8.5H13.5V0.5H5V6.5H9.5' fill='none' stroke='%233e3e38' stroke-width='1'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#0a0a09}
+#app-root{
+  position:relative;background:var(--bg);color:var(--ink);min-height:100vh;
+  font-family:var(--body);font-size:17.5px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+#app-root::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--pure);color:#0a0a09}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--pure);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;z-index:99;background:var(--pure);color:#0a0a09;padding:8px 14px;font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.skip:focus{left:0}
+
+/* ============ ORNAMENT ============ */
+.band{
+  overflow:hidden;white-space:nowrap;text-align:center;
+  font-family:var(--display);font-size:9px;letter-spacing:.85em;color:var(--line-2);
+  padding:7px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg);user-select:none;
+}
+.band.tight{padding:5px 0 4px;letter-spacing:.7em;font-size:8.5px}
+.meander{height:9px;background-image:var(--meander);background-repeat:repeat-x;background-position:center;opacity:.55}
+
+/* ============ GRID ============ */
+.cells{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.cell{background:var(--bg-2)}
+
+/* ============ MASTHEAD ============ */
+.masthead{position:sticky;top:0;z-index:40;grid-template-columns:58px auto 1fr auto auto;border-top:none}
+.masthead .cell{display:flex;align-items:center;min-height:58px;padding:0 16px}
+.mk{justify-content:center;padding:0}
+.cart{
+  position:relative;width:30px;height:42px;display:grid;place-items:center;
+  border:1px solid var(--line-2);border-radius:999px;
+}
+.cart::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-4px;height:1px;background:var(--line-2)}
+.cart b{font-family:var(--display);font-weight:700;font-size:15px;line-height:1;color:var(--ink)}
+.wm{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.wm i{font-style:normal;color:var(--ink-3);font-weight:400}
+.masthead .filler{background:var(--bg-2)}
+.meta{font-family:var(--display);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;border-left:1px solid var(--line)}
+.meta b{color:var(--ink-2);font-weight:400}
+.searchcell{font-family:var(--display);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);gap:9px;border-left:1px solid var(--line)}
+.searchcell:hover{background:var(--bg-3);color:var(--ink)}
+.searchcell kbd{border:1px solid var(--line-2);padding:2px 5px;font-family:var(--mono);font-size:9px;letter-spacing:0}
+@media (max-width:600px){.meta{display:none}.masthead{grid-template-columns:58px auto 1fr auto}}
+
+/* ============ SHELL ============ */
+.shell{display:grid;grid-template-columns:1fr;position:relative;z-index:1;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.index{display:flex;gap:1px;background:var(--line);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.index::-webkit-scrollbar{display:none}
+.index a{
+  background:var(--bg-2);padding:11px 14px;font-family:var(--display);font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-2);white-space:nowrap;flex:none;display:flex;gap:8px;align-items:baseline;
+}
+.index a em{font-style:normal;color:var(--ink-3);font-size:8.5px;letter-spacing:.1em}
+.index a:hover{background:var(--bg-3);color:var(--ink)}
+.index a[aria-current="page"]{background:var(--pure);color:#0a0a09}
+.index a[aria-current="page"] em{color:#6b6b62}
+@media (min-width:940px){
+  .shell{grid-template-columns:214px minmax(0,1fr);border-bottom:1px solid var(--line)}
+  .index{
+    flex-direction:column;gap:0;border-bottom:none;border-right:1px solid var(--line);
+    overflow:visible;position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);
+    background:var(--bg-2);
+  }
+  .index a{border-bottom:1px solid var(--line);justify-content:space-between;padding:12px 16px}
+  .index a em{order:2}
+  .idx-head{background:var(--bg-2);padding:12px 16px;font-family:var(--display);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)}
+  .idx-foot{flex:1;background:var(--bg-2);display:flex;align-items:flex-end;padding:16px;border-bottom:none}
+  .idx-foot span{font-family:var(--display);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#3a3a35;writing-mode:vertical-rl;transform:rotate(180deg);height:100%}
+}
+@media (max-width:939px){.idx-head,.idx-foot{display:none}}
+main{min-width:0}
+
+/* ============ VIEW ============ */
+.view{display:none}
+.view.is-active{display:block}
+.pad{padding:26px 18px}
+@media (min-width:760px){.pad{padding:36px 36px}}
+@media (min-width:1120px){.pad{padding:44px 48px}}
+
+/* ============ TYPE ============ */
+h1{font-family:var(--display);font-size:clamp(24px,4.4vw,37px);line-height:1.16;letter-spacing:.035em;font-weight:700;margin:0 0 18px;text-transform:uppercase}
+h2{font-family:var(--display);font-size:clamp(16px,2.2vw,20px);line-height:1.25;letter-spacing:.1em;font-weight:600;margin:0 0 12px;text-transform:uppercase}
+h3{font-family:var(--display);font-size:12.5px;line-height:1.4;letter-spacing:.18em;font-weight:600;margin:30px 0 10px;text-transform:uppercase;color:var(--ink)}
+h4{font-family:var(--display);font-size:13px;line-height:1.4;letter-spacing:.1em;font-weight:600;margin:0 0 7px;text-transform:uppercase}
+p{margin:0 0 15px;color:var(--ink-2)}
+p strong{color:var(--ink)}
+.lede{font-size:18.5px;line-height:1.65;color:var(--ink-2);max-width:56ch;font-style:italic}
+.kicker{font-family:var(--display);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px;display:block}
+code{font-family:var(--mono);font-size:.8em;background:var(--bg-4);padding:2px 5px;color:var(--ink);letter-spacing:0}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+
+/* ============ HERO ============ */
+.hero{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.hero-main{background:var(--bg-2);padding:32px 18px 28px}
+.hero-side{background:var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:1px}
+.hstat{background:var(--bg-2);padding:14px 16px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+.hstat b{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.04em;color:var(--ink);line-height:1}
+.hstat span{font-family:var(--display);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+@media (min-width:840px){
+  .hero{grid-template-columns:minmax(0,1fr) 240px}
+  .hero-main{padding:48px 36px 42px}
+  .hero-side{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
+  .hstat{border-top:none;border-left:1px solid var(--line);flex-direction:column;justify-content:center;gap:6px;padding:16px 18px}
+  .hstat:first-child{border-top:none}
+}
+.hero h1{margin-bottom:20px;max-width:20ch}
+.hero h1 i{font-style:normal;color:var(--ink-3);display:block}
+.acts{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;width:fit-content}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 19px;background:var(--bg-3);
+  font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+}
+.btn:hover{background:var(--bg-4)}
+.btn-solid{background:var(--pure);color:#0a0a09}
+.btn-solid:hover{background:#d8d6cf}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+
+/* ============ SECTION HEAD ============ */
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sechead .num{font-family:var(--display);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.sechead h2{margin:0}
+
+/* ============ STEPS ============ */
+.steps{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line);list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--bg-2);padding:20px 16px;counter-increment:s}
+.steps li::before{
+  content:counter(s,upper-roman);display:block;font-family:var(--display);font-size:11px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:12px;
+}
+.steps li p{font-size:14.5px;margin:0;line-height:1.6}
+@media (min-width:700px){.steps{grid-template-columns:repeat(2,1fr)}.steps li:nth-child(5){grid-column:span 2}}
+@media (min-width:1020px){.steps{grid-template-columns:repeat(5,1fr)}.steps li:nth-child(5){grid-column:auto}}
+
+/* ============ LIST ROWS ============ */
+.list{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--bg-2);padding:15px 18px}
+.row:hover{background:var(--bg-3)}
+.rn{font-family:var(--display);font-size:11px;color:var(--ink-3);padding-top:3px;letter-spacing:.16em}
+.rt{font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin:0 0 6px;line-height:1.35}
+.rs{font-size:14px;color:var(--ink-3);line-height:1.55;margin:0;max-width:78ch}
+.rmeta{font-family:var(--display);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;padding-top:4px;text-align:right}
+.rmeta b{color:var(--ink-2);font-weight:400;display:block;margin-bottom:3px}
+
+/* ============ TOOLS ============ */
+.toolsbar{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.tsearch{display:flex;align-items:center;gap:12px;background:var(--bg-2);padding:0 18px;height:52px}
+.tsearch input{border:none;background:none;outline:none;font-family:var(--body);font-size:16px;color:var(--ink);width:100%;padding:0;letter-spacing:.02em}
+.tsearch input::placeholder{color:var(--ink-3);font-style:italic}
+.tsearch span{font-family:var(--display);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+.filters{display:flex;gap:1px;background:var(--line);overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;background:var(--bg-2);padding:9px 14px;font-family:var(--display);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.filters button:hover{background:var(--bg-3);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#0a0a09}
+.tcount{font-family:var(--display);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);padding:11px 18px;border-bottom:1px solid var(--line)}
+
+.tgrid{display:grid;gap:1px;background:var(--line)}
+.tool{background:var(--bg-2);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.tool:hover{background:var(--bg-3)}
+.thead{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.tname{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.tag{font-family:var(--display);font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line-2);color:var(--ink-3);white-space:nowrap}
+.tag.paid{background:var(--ink);color:#0a0a09;border-color:var(--ink)}
+.tdesc{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+.tfoot{display:flex;align-items:center;gap:1px;background:var(--line);border:1px solid var(--line);width:fit-content}
+.tfoot .host{background:var(--bg-3);font-family:var(--mono);font-size:9.5px;color:var(--ink-3);padding:5px 8px;letter-spacing:.02em}
+.tfoot button,.tfoot a{background:var(--bg-3);padding:5px 9px;font-family:var(--display);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.tfoot button:hover,.tfoot a:hover{background:var(--ink);color:#0a0a09}
+.tfoot button.done{background:var(--pure);color:#0a0a09}
+@media (min-width:720px){.tgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+
+/* ============ GUIDE BODY ============ */
+.gbody{max-width:64ch}
+.gbody p{font-size:16.5px;line-height:1.8}
+.gbody h3{padding-top:16px;border-top:1px solid var(--line);margin-top:34px}
+.note{border:1px solid var(--line);border-left:2px solid var(--pure);background:var(--bg-2);padding:16px 18px;margin:22px 0;max-width:72ch}
+.note strong{display:block;font-family:var(--display);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.note p{margin:0;font-size:15px;color:var(--ink-2)}
+.note.warn{border-left-style:double;border-left-width:3px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px;background:var(--line);border:1px solid var(--line);font-size:14.5px;margin:18px 0}
+.kv dt{background:var(--bg-3);padding:10px 13px;font-family:var(--mono);font-size:11px;color:var(--ink);white-space:nowrap;letter-spacing:0}
+.kv dd{background:var(--bg-2);padding:10px 13px;margin:0;color:var(--ink-2)}
+.kv dd code{background:none;padding:0;color:var(--ink-2)}
+.dork{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px;background:var(--line);border:1px solid var(--line);margin:7px 0}
+.dork code{background:var(--bg-3);padding:10px 12px;font-size:11.5px;line-height:1.6;word-break:break-all;color:var(--ink)}
+.dork .act{display:flex;gap:1px;background:var(--line)}
+.dork button,.dork a{background:var(--bg-3);width:34px;display:grid;place-items:center;color:var(--ink-2);font-family:var(--display);font-size:9px;letter-spacing:.1em}
+.dork button:hover,.dork a:hover{background:var(--ink);color:#0a0a09}
+.dork button.done{background:var(--pure);color:#0a0a09}
+.tlinks{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0;width:fit-content}
+.tlinks a{background:var(--bg-2);padding:8px 12px;font-family:var(--display);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.tlinks a:hover{background:var(--ink);color:#0a0a09}
+.back{font-family:var(--display);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px;display:inline-block}
+.back:hover{color:var(--ink)}
+
+/* ============ FORM ============ */
+.form{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0;max-width:640px}
+.fieldset{background:var(--bg-2);padding:15px 17px;display:grid;gap:9px}
+.flabel{font-family:var(--display);font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+select,input[type=text],textarea{
+  width:100%;font-family:var(--body);font-size:16px;color:var(--ink);background:var(--bg-3);
+  border:1px solid var(--line-2);padding:10px 12px;outline:none;-webkit-appearance:none;appearance:none;letter-spacing:.02em;
+}
+select:focus,input[type=text]:focus,textarea:focus{border-color:var(--ink-2)}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5l5-5' stroke='%2374716a' stroke-width='1.6' fill='none'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea{resize:vertical;min-height:250px;line-height:1.85;font-family:var(--mono);font-size:12.5px}
+
+/* ============ CHECKLIST ============ */
+.pbar{height:2px;background:var(--bg-4)}
+.pbar i{display:block;height:100%;background:var(--pure);transition:width .25s linear}
+.checks{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:13px;background:var(--bg-2);padding:13px 18px;cursor:pointer;align-items:start}
+.check:hover{background:var(--bg-3)}
+.check input{position:absolute;opacity:0;width:0;height:0}
+.box{width:18px;height:18px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--display);font-size:10px;color:transparent;margin-top:2px;line-height:1}
+.check input:checked + .box{background:var(--pure);border-color:var(--pure);color:#0a0a09}
+.check input:focus-visible + .box{outline:1px solid var(--pure);outline-offset:2px}
+.check .txt{font-size:15px;line-height:1.6;color:var(--ink-2);max-width:82ch}
+.check input:checked ~ .txt{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* ============ EMPTY ============ */
+.empty{padding:52px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.empty h3{margin:0 0 8px;letter-spacing:.2em}
+.empty p{font-size:14px;margin:0;color:var(--ink-3);font-style:italic}
+
+/* ============ PALETTE ============ */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(6,6,5,.8);opacity:0;pointer-events:none;transition:opacity .12s linear}
+.scrim.on{opacity:1;pointer-events:auto}
+.palette{
+  position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:61;
+  width:min(560px,calc(100vw - 24px));background:var(--bg-2);border:1px solid var(--line-2);
+  opacity:0;pointer-events:none;transition:opacity .12s linear;
+}
+.palette.on{opacity:1;pointer-events:auto}
+.palette .tsearch{border-bottom:1px solid var(--line)}
+.plist{max-height:min(52vh,360px);overflow-y:auto;display:grid;gap:1px;background:var(--line)}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;background:var(--bg-2);padding:11px 15px;text-align:left;font-size:15px;color:var(--ink-2)}
+.pitem:hover,.pitem.sel{background:var(--bg-4);color:var(--ink)}
+.pitem.sel{box-shadow:inset 2px 0 0 var(--pure)}
+.pitem .pm{font-family:var(--display);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);align-self:center}
+.pfoot{display:flex;gap:16px;padding:9px 15px;border-top:1px solid var(--line);font-family:var(--display);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ============ TOAST ============ */
+.toasts{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:70;display:grid;gap:1px;pointer-events:none}
+.toast{background:var(--pure);color:#0a0a09;font-family:var(--display);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;padding:9px 15px;white-space:nowrap;max-width:90vw;animation:pin .14s linear both}
+@keyframes pin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);background:var(--bg-2);position:relative;z-index:1}
+.fgrid{display:grid;gap:1px;background:var(--line);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.frow{background:var(--bg-2);display:flex;flex-wrap:wrap;gap:20px;padding:15px 18px;font-family:var(--display);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.frow a:hover,.frow button:hover{color:var(--ink)}
+.fnote{background:var(--bg);padding:18px;font-size:14px;color:var(--ink-3);line-height:1.7;font-style:italic;max-width:96ch}
+.fnote b{color:var(--ink-2);font-weight:500;font-style:normal}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div id="app-root">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead cells">
+  <div class="cell mk"><span class="cart"><b>M</b></span></div>
+  <div class="cell"><a class="wm" href="#home" data-nav="home">mlllosvn <i>osint</i></a></div>
+  <div class="cell filler"></div>
+  <div class="cell meta"><b>✦</b>&nbsp;index / vol. II</div>
+  <button class="cell searchcell" id="searchBtn">seek <kbd>⌘K</kbd></button>
+</header>
+<div class="band tight" aria-hidden="true">Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι</div>
+
+<div class="shell">
+  <nav class="index" aria-label="Sections">
+    <div class="idx-head">pinakes</div>
+    <a href="#home" data-nav="home"><span>overview</span><em>I</em></a>
+    <a href="#workflow" data-nav="guide" data-guide="workflow"><span>the method</span><em>II</em></a>
+    <a href="#guides" data-nav="guides"><span>all guides</span><em>III</em></a>
+    <a href="#dorking" data-nav="guide" data-guide="dorking"><span>dorking</span><em>IV</em></a>
+    <a href="#tools" data-nav="tools"><span>toolbox</span><em>V</em></a>
+    <a href="#builder" data-nav="builder"><span>dork builder</span><em>VI</em></a>
+    <a href="#checklist" data-nav="checklist"><span>checklist</span><em>VII</em></a>
+    <a href="#notes" data-nav="notes"><span>case notes</span><em>VIII</em></a>
+    <a href="#legal" data-nav="legal"><span>rules</span><em>IX</em></a>
+    <div class="idx-foot"><span>mlllosvn osint ✦ index</span></div>
+  </nav>
+
+  <main id="main">
+
+    <section class="view is-active" data-view="home" aria-labelledby="h-home">
+      <div class="hero">
+        <div class="hero-main">
+          <span class="kicker">no logins / no paywalls / no bullshit</span>
+          <h1 id="h-home">Everyone leaves a trail. <i>Learn to read the fucking thing.</i></h1>
+          <p class="lede">A hand-built index of the free, public tools that actually work, plus the search-fu that makes them sing. For people who'd rather dig than guess.</p>
+          <div class="acts">
+            <a class="btn btn-solid" href="#builder" data-nav="builder">Open dork builder</a>
+            <a class="btn" href="#tools" data-nav="tools">Toolbox</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hstat"><b id="statTools">0</b><span>tools</span></div>
+          <div class="hstat"><b id="statGuides">0</b><span>guides</span></div>
+          <div class="hstat"><b>0</b><span>paywalls</span></div>
+          <div class="hstat"><b>II</b><span>volume</span></div>
+        </div>
+      </div>
+
+      <div class="pad" style="padding-bottom:0">
+        <div class="sechead"><h2>Start here, or waste an hour</h2><span class="num">✦ five steps</span></div>
+      </div>
+      <ol class="steps">
+        <li><h4>Write the question down</h4><p>"Who is this person" is not a question. "Which company do they work for right now" is.</p></li>
+        <li><h4>Log what you already have</h4><p>Name, handle, email, city, employer. Empty boxes tell you where to dig next.</p></li>
+        <li><h4>Enumerate the easy surfaces</h4><p>Handles, emails, domains, registries. Breadth first, depth later.</p></li>
+        <li><h4>Correlate, don't assume</h4><p>Two accounts sharing a handle aren't the same human. The avatar, the bio, the circle, that's the proof.</p></li>
+        <li><h4>Archive, then report</h4><p>Pages die. Screenshots and Wayback links don't. Cite, don't claim.</p></li>
+      </ol>
+
+      <div class="pad" style="padding-bottom:0">
+        <div class="sechead"><h2>Guides</h2><span class="num">✦ nine files</span></div>
+      </div>
+      <div class="list" id="homeGuides"></div>
+
+      <div class="pad">
+        <div class="note warn">
+          <strong>Reality check</strong>
+          <p>Nothing here is magic. Most "OSINT tools" are a thin wrapper around a public database and a form. The skill is in the query, not the bookmark. And yes, people-search sites will sell you a $29/month report for data you can pull free in four minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="guides" aria-labelledby="h-guides">
+      <div class="pad">
+        <span class="kicker">library / nine files</span>
+        <h1 id="h-guides">Every guide</h1>
+        <p class="lede" style="margin-bottom:28px">Nine playbooks, written like someone who's done this at 2am with a deadline.</p>
+      </div>
+      <div class="list" id="guideList"></div>
+    </section>
+
+    <section class="view" data-view="guide" aria-labelledby="h-guide">
+      <div class="pad">
+        <button class="back" data-nav="guides">← all guides</button>
+        <div id="guideBody" class="gbody"></div>
+      </div>
+    </section>
+
+    <section class="view" data-view="tools" aria-labelledby="h-tools">
+      <div class="pad" style="padding-bottom:24px">
+        <span class="kicker">workbench / index</span>
+        <h1 id="h-tools">The toolbox</h1>
+        <p class="lede">Free, freemium, or open source. The paywalled ones are labeled so you don't burn a card on a form.</p>
+      </div>
+      <div class="toolsbar">
+        <div class="tsearch">
+          <span>filter</span>
+          <input type="text" id="toolSearch" placeholder="name / category / use case" aria-label="Filter tools">
+        </div>
+        <div class="filters" id="toolFilters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p class="tcount" id="toolCount" aria-live="polite"></p>
+      <div id="toolList"></div>
+    </section>
+
+    <section class="view" data-view="builder" aria-labelledby="h-builder">
+      <div class="pad">
+        <span class="kicker">workbench / generator</span>
+        <h1 id="h-builder">Dork builder</h1>
+        <p class="lede">Type what you know, pick what you're hunting, get a query set. Google's index is a database. Query it like one.</p>
+
+        <div class="form">
+          <div class="fieldset">
+            <label class="flabel" for="dorkTarget">target type</label>
+            <select id="dorkTarget">
+              <option value="person">A person</option>
+              <option value="company">A company</option>
+              <option value="email">An email address</option>
+              <option value="domain">A domain</option>
+              <option value="username">A username / handle</option>
+              <option value="document">Documents they published</option>
+              <option value="social">Their social accounts</option>
+            </select>
+          </div>
+          <div class="fieldset">
+            <label class="flabel" for="dorkValue">value</label>
+            <input type="text" id="dorkValue" placeholder="jane.doe@acme.io" autocomplete="off">
+          </div>
+          <div class="fieldset">
+            <label class="flabel" for="dorkEngine">engine</label>
+            <select id="dorkEngine">
+              <option value="google">Google</option>
+              <option value="bing">Bing</option>
+              <option value="yandex">Yandex</option>
+              <option value="ddg">DuckDuckGo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="acts">
+          <button class="btn btn-solid" id="genBtn">Generate</button>
+          <button class="btn" id="copyAllBtn" disabled>Copy all</button>
+          <button class="btn" id="resetDork">Reset</button>
+        </div>
+
+        <div id="dorkOut" style="margin-top:24px"></div>
+
+        <div class="note" style="margin-top:28px">
+          <strong>How to run these</strong>
+          <p>Hit the arrow on a row to open it, or the copy icon to paste it yourself. If a query returns nothing, drop the quotes before you drop the tool. Google hates over-constrained strings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="checklist" aria-labelledby="h-check">
+      <div class="pad" style="padding-bottom:20px">
+        <span class="kicker">workbench / run order</span>
+        <h1 id="h-check">Case checklist</h1>
+        <p class="lede">Eighteen steps, saved to this browser. Survives a refresh and a rage-quit.</p>
+      </div>
+      <div class="pbar" role="progressbar" aria-labelledby="h-check" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progWrap"><i id="progBar" style="width:0%"></i></div>
+      <p class="tcount" id="progLabel">0 / 18 complete</p>
+      <div class="checks" id="checkList"></div>
+      <div class="pad"><div class="acts"><button class="btn" id="resetCheck">Reset checklist</button></div></div>
+    </section>
+
+    <section class="view" data-view="notes" aria-labelledby="h-notes">
+      <div class="pad">
+        <span class="kicker">workbench / scratch</span>
+        <h1 id="h-notes">Case notes</h1>
+        <p class="lede">Autosaves locally. Nothing leaves the browser.</p>
+        <div class="form">
+          <div class="fieldset">
+            <label class="flabel" for="noteArea">working notes</label>
+            <textarea id="noteArea" placeholder="subject:&#10;known:&#10;leads:&#10;contradictions:&#10;&#10;09:14  archived anchor profile (wayback)&#10;09:22  handle reuse: 3 hits, 2 confirmed"></textarea>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn" id="saveNote">Save now</button>
+          <button class="btn" id="exportNote">Download .txt</button>
+          <button class="btn" id="clearNote">Clear</button>
+        </div>
+        <p class="tcount" id="noteStatus" style="border:none;padding-left:0">autosaves as you type</p>
+      </div>
+    </section>
+
+    <section class="view" data-view="legal" aria-labelledby="h-legal">
+      <div class="pad">
+        <span class="kicker">reference / limits</span>
+        <h1 id="h-legal">Rules, law, and where people go wrong</h1>
+        <p class="lede" style="margin-bottom:26px">Public data is fair game. Behave like a professional and you'll rarely have a problem.</p>
+
+        <div class="gbody">
+          <h3>What's actually public</h3>
+          <p>Anything served to an anonymous visitor without a login: profile pages, corporate filings, court dockets, property records, certificate transparency logs, DNS, exposed services. You don't need permission to look.</p>
+
+          <h3>Where it gets grey</h3>
+          <p>Private accounts, gated databases, and anything behind a ToS that forbids automated access. Scraping a public page for personal research is almost always fine. Hammering an API with 10,000 requests may not be.</p>
+
+          <h3>Five habits that keep you clean</h3>
+        </div>
+        <div class="list">
+          <div class="row"><span class="rn">I</span><div><p class="rt">Never touch the target's profile while logged in</p><p class="rs">LinkedIn tells people who viewed them. Use a sock puppet or a logged-out browser.</p></div><span class="rmeta"></span></div>
+          <div class="row"><span class="rn">II</span><div><p class="rt">Screenshot before you cite</p><p class="rs">A link that 404s next month proves nothing.</p></div><span class="rmeta"></span></div>
+          <div class="row"><span class="rn">III</span><div><p class="rt">Separate observation from inference</p><p class="rs">"Posted from Lisbon" and "probably lives in Lisbon" are different sentences.</p></div><span class="rmeta"></span></div>
+          <div class="row"><span class="rn">IV</span><div><p class="rt">Two sources or it's a lead, not a fact</p><p class="rs">People-search sites are wrong constantly. They mix up relatives with the same name.</p></div><span class="rmeta"></span></div>
+          <div class="row"><span class="rn">V</span><div><p class="rt">Note the date and time of every capture</p><p class="rs">Especially for anything that ends up in a report.</p></div><span class="rmeta"></span></div>
+        </div>
+
+        <div class="gbody" style="margin-top:28px">
+          <h3>Jurisdiction, briefly</h3>
+          <p>GDPR and similar regimes govern <em>processing</em> more than looking. Research and journalistic exemptions exist but are narrower than people assume. US public records vary county by county. If the output feeds a legal filing, get the records certified.</p>
+
+          <div class="note warn">
+            <strong>Don't be the guy</strong>
+            <p>Pulling a full credit report, port-scanning infrastructure you don't own without saying so, or doxxing a private individual's home address in a public thread. All fine, all worth flagging when you present findings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="band" aria-hidden="true">Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι ✦ Δ Ε Λ Φ Ο Ι</div>
+
+<footer>
+  <div class="fgrid">
+    <div class="frow">
+      <a href="#home" data-nav="home">overview</a>
+      <a href="#tools" data-nav="tools">toolbox</a>
+      <a href="#builder" data-nav="builder">dork builder</a>
+      <a href="#legal" data-nav="legal">rules</a>
+      <button id="downloadBtn">download .zip ↓</button>
+    </div>
+
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="tsearch">
+    <span>seek</span>
+    <input type="text" id="paletteInput" placeholder="tools / guides / sections" aria-label="Search" autocomplete="off">
+  </div>
+  <div class="plist" id="paletteList"></div>
+  <div class="pfoot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+
+<script id="app-script">
+(function(){
+"use strict";
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
+
+function toast(msg){
+  var wrap = $("#toasts"); if(!wrap) return;
+  var t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(function(){
+    t.style.transition = "opacity .12s linear";
+    t.style.opacity = "0";
+    setTimeout(function(){ t.remove(); }, 140);
+  }, 1700);
+}
+
+function copy(text, label){
+  var done = function(){ toast(label || "copied"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "absolute"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  ta.remove();
+}
+
+var CATS = [
+  ["all","everything"],["username","usernames"],["email","email"],["phone","phone"],
+  ["breach","breaches"],["social","social"],["image","images"],["geo","geolocation"],
+  ["domain","domains"],["infra","infrastructure"],["records","records"],
+  ["court","courts"],["corp","corporates"],["crypto","crypto"],["transport","transport"],
+  ["archive","archives"],["meta","metadata"],["automate","automation"]
+];
+var TOOLS = [
+  {n:"Sherlock",c:"username",u:"https://github.com/sherlock-project/sherlock",d:"CLI that checks one handle across 400+ sites. The reference implementation.",p:"free"},
+  {n:"WhatsMyName",c:"username",u:"https://whatsmyname.app",d:"Web version of the same idea. Paste a handle, get live hits, no install.",p:"free"},
+  {n:"Maigret",c:"username",u:"https://github.com/soxoj/maigret",d:"Fork of Sherlock with better report output and a huge site list.",p:"free"},
+  {n:"Namechk",c:"username",u:"https://namechk.com",d:"Fast availability sweep. Good first pass, weak on niche platforms.",p:"free"},
+  {n:"UserSearch",c:"username",u:"https://usersearch.org",d:"Directory of per-site search links. Ugly, still useful.",p:"free"},
+  {n:"Hunter",c:"email",u:"https://hunter.io",d:"Company email pattern discovery plus verification. Free tier is thin but real.",p:"paid"},
+  {n:"Epieos",c:"email",u:"https://epieos.com",d:"Reverse email and phone lookup against Google and social accounts.",p:"paid"},
+  {n:"Holehe",c:"email",u:"https://github.com/megadose/holehe",d:"Tells you which sites an email is registered on, without alerting the owner.",p:"free"},
+  {n:"GHunt",c:"email",u:"https://github.com/mxrch/GHunt",d:"Google account recon: name, photo, reviews, calendar leaks.",p:"free"},
+  {n:"EmailRep",c:"email",u:"https://emailrep.io",d:"Reputation and profile signals for an address. Free API key.",p:"free"},
+  {n:"Snov",c:"email",u:"https://snov.io",d:"Email finder and verifier with a browser extension.",p:"paid"},
+  {n:"Truecaller",c:"phone",u:"https://www.truecaller.com",d:"Crowd-sourced caller ID. Best coverage outside the US.",p:"free"},
+  {n:"PhoneInfoga",c:"phone",u:"https://github.com/sundowndev/phoneinfoga",d:"Carrier, region, and format analysis from a number.",p:"free"},
+  {n:"NumLookup",c:"phone",u:"https://www.numlookup.com",d:"Carrier and line-type lookup, no account.",p:"free"},
+  {n:"IPQualityScore",c:"phone",u:"https://www.ipqualityscore.com/free-phone-number-lookup",d:"Free number check that flags VoIP and recent churn.",p:"free"},
+  {n:"Have I Been Pwned",c:"breach",u:"https://haveibeenpwned.com",d:"The breach index. Shows which incidents an address appears in.",p:"free"},
+  {n:"DeHashed",c:"breach",u:"https://dehashed.com",d:"Searchable breach corpus with field-level queries. Best paid option.",p:"paid"},
+  {n:"LeakCheck",c:"breach",u:"https://leakcheck.io",d:"Fast breach lookups, partial free results.",p:"paid"},
+  {n:"Snusbase",c:"breach",u:"https://snusbase.com",d:"Combolist search by email, hash, or username.",p:"paid"},
+  {n:"Intelligence X",c:"breach",u:"https://intelx.io",d:"Breaches, pastes, darknet, and documents in one index.",p:"paid"},
+  {n:"Instagram",c:"social",u:"https://www.instagram.com",d:"Check tagged photos and following lists, not just the grid.",p:"free"},
+  {n:"X / Twitter",c:"social",u:"https://x.com",d:"Advanced search is still the best timeline tool: from:, since:, filter:media.",p:"free"},
+  {n:"LinkedIn",c:"social",u:"https://www.linkedin.com",d:"Employment history, colleagues, and skill endorsements. View logged out.",p:"free"},
+  {n:"Facebook",c:"social",u:"https://www.facebook.com",d:"Life events, relatives, and old check-ins.",p:"free"},
+  {n:"Reddit",c:"social",u:"https://www.reddit.com",d:"Comment history is a personality transcript. Use a site: dork instead of search.",p:"free"},
+  {n:"TikTok",c:"social",u:"https://www.tiktok.com",d:"Backgrounds and reflections leak more than the subject intends.",p:"free"},
+  {n:"Telegram",c:"social",u:"https://web.telegram.org",d:"Public channel search via t.me/s/ — no account needed.",p:"free"},
+  {n:"GitHub",c:"social",u:"https://github.com",d:"Commit emails, org memberships, and personal site fields.",p:"free"},
+  {n:"Mastodon",c:"social",u:"https://instances.social",d:"Fediverse instance directory. Handles are instance-scoped.",p:"free"},
+  {n:"Bluesky",c:"social",u:"https://bsky.app",d:"Public AT Protocol posts; the API is open.",p:"free"},
+  {n:"Google Lens",c:"image",u:"https://lens.google.com",d:"Crop to a face, logo, or landmark. Strongest general reverse search.",p:"free"},
+  {n:"Yandex Images",c:"image",u:"https://yandex.com/images",d:"Uncannily good at faces and Eastern European sources.",p:"free"},
+  {n:"TinEye",c:"image",u:"https://tineye.com",d:"Exact-match and earliest-use detection. Great for provenance.",p:"free"},
+  {n:"Bing Visual Search",c:"image",u:"https://www.bing.com/visualsearch",d:"Different index from Google. Worth a second pass.",p:"free"},
+  {n:"PimEyes",c:"image",u:"https://pimeyes.com",d:"Facial search across the open web. Free tier gives results, not URLs.",p:"paid"},
+  {n:"Forensically",c:"image",u:"https://29a.ch/photo-forensics/",d:"ELA, clone detection, noise analysis, in-browser.",p:"free"},
+  {n:"FotoForensics",c:"image",u:"https://fotoforensics.com",d:"Error-level analysis with a tutorial attached.",p:"free"},
+  {n:"InVID",c:"image",u:"https://www.invid-project.eu/tools-and-services/invid-verification-plugin/",d:"Video verification plugin: keyframes, magnifier, metadata.",p:"free"},
+  {n:"Google Earth",c:"geo",u:"https://earth.google.com",d:"Terrain, 3D buildings, historical imagery. Measure shadows.",p:"free"},
+  {n:"Sentinel Hub Playground",c:"geo",u:"https://apps.sentinel-hub.com/sentinel-playground/",d:"Free Sentinel-2 browsing back to 2015. Seasonal comparison.",p:"free"},
+  {n:"SunCalc",c:"geo",u:"https://www.suncalc.org",d:"Shadow direction and length for any date and coordinate.",p:"free"},
+  {n:"Overpass Turbo",c:"geo",u:"https://overpass-turbo.eu",d:"Query OpenStreetMap directly for objects and tags.",p:"free"},
+  {n:"Mapillary",c:"geo",u:"https://www.mapillary.com",d:"Crowd-sourced street-level imagery where Street View is missing.",p:"free"},
+  {n:"Wikimapia",c:"geo",u:"https://wikimapia.org",d:"User-annotated places, often with industrial detail.",p:"free"},
+  {n:"PeakVisor",c:"geo",u:"https://peakvisor.com",d:"Skyline identification from ridgelines.",p:"free"},
+  {n:"ICANN Lookup",c:"domain",u:"https://lookup.icann.org",d:"Authoritative registration data, including RDAP.",p:"free"},
+  {n:"Who.is",c:"domain",u:"https://who.is",d:"Readable WHOIS with history on some records.",p:"free"},
+  {n:"crt.sh",c:"domain",u:"https://crt.sh",d:"Certificate transparency. Every subdomain ever issued a cert.",p:"free"},
+  {n:"DNSDumpster",c:"domain",u:"https://dnsdumpster.com",d:"DNS recon with a visual map of hosts.",p:"free"},
+  {n:"SecurityTrails",c:"domain",u:"https://securitytrails.com",d:"Historical DNS and WHOIS. Free tier is limited.",p:"paid"},
+  {n:"ViewDNS",c:"domain",u:"https://viewdns.info",d:"Twenty-odd small DNS and IP utilities in one place.",p:"free"},
+  {n:"urlscan.io",c:"domain",u:"https://urlscan.io",d:"Renders a URL and captures requests, DOM, and screenshot.",p:"free"},
+  {n:"Shodan",c:"infra",u:"https://www.shodan.io",d:"Internet-wide service scan. Filters by product, port, country.",p:"paid"},
+  {n:"Censys",c:"infra",u:"https://search.censys.io",d:"Host and certificate search with a generous free tier.",p:"free"},
+  {n:"FOFA",c:"infra",u:"https://fofa.info",d:"Chinese cyberspace search engine, strong on Asian infrastructure.",p:"free"},
+  {n:"Netlas",c:"infra",u:"https://app.netlas.io",d:"Host, DNS, and certificate search with free daily credits.",p:"free"},
+  {n:"GreyNoise",c:"infra",u:"https://viz.greynoise.io",d:"Separates internet background noise from targeted scanning.",p:"free"},
+  {n:"Hurricane Electric BGP",c:"infra",u:"https://bgp.he.net",d:"ASN, prefix, and peering lookup.",p:"free"},
+  {n:"TruePeopleSearch",c:"records",u:"https://www.truepeoplesearch.com",d:"Free US people search with relatives and address history.",p:"free"},
+  {n:"FastPeopleSearch",c:"records",u:"https://www.fastpeoplesearch.com",d:"Similar coverage, often fresher addresses.",p:"free"},
+  {n:"Whitepages",c:"records",u:"https://www.whitepages.com",d:"Baseline directory. Free results are shallow now.",p:"free"},
+  {n:"That'sThem",c:"records",u:"https://thatsthem.com",d:"Email, phone, and address pivots in one search.",p:"free"},
+  {n:"Spokeo",c:"records",u:"https://www.spokeo.com",d:"Aggregated profiles. Cross-check anything it claims.",p:"paid"},
+  {n:"FamilySearch",c:"records",u:"https://www.familysearch.org",d:"Free genealogy records: births, marriages, censuses.",p:"free"},
+  {n:"Find a Grave",c:"records",u:"https://www.findagrave.com",d:"Cemetery records and family links.",p:"free"},
+  {n:"CourtListener",c:"court",u:"https://www.courtlistener.com",d:"Free RECAP archive of federal filings and opinions.",p:"free"},
+  {n:"PACER",c:"court",u:"https://pacer.uscourts.gov",d:"Official US federal docket system. Charged per page.",p:"paid"},
+  {n:"UniCourt",c:"court",u:"https://unicourt.com",d:"State and federal case search, free tier.",p:"paid"},
+  {n:"Trellis",c:"court",u:"https://trellis.law",d:"State trial court dockets, judge analytics.",p:"paid"},
+  {n:"OpenCorporates",c:"corp",u:"https://opencorporates.com",d:"Largest open company registry aggregator.",p:"free"},
+  {n:"SEC EDGAR",c:"corp",u:"https://www.sec.gov/edgar/search/",d:"Full-text search of US filings, including exhibits.",p:"free"},
+  {n:"Companies House",c:"corp",u:"https://find-and-update.company-information.service.gov.uk",d:"UK registry: officers, filings, PSCs.",p:"free"},
+  {n:"OCCRP Aleph",c:"corp",u:"https://aleph.occrp.org",d:"Leaked and public documents across 100+ jurisdictions.",p:"free"},
+  {n:"OpenOwnership",c:"corp",u:"https://register.openownership.org",d:"Beneficial ownership register.",p:"free"},
+  {n:"Etherscan",c:"crypto",u:"https://etherscan.io",d:"Ethereum addresses, transfers, and labels.",p:"free"},
+  {n:"Blockchair",c:"crypto",u:"https://blockchair.com",d:"Multi-chain explorer with a privacy filter.",p:"free"},
+  {n:"Breadcrumbs",c:"crypto",u:"https://www.breadcrumbs.app",d:"Visual transaction tracing. Free tier available.",p:"paid"},
+  {n:"OXT",c:"crypto",u:"https://oxt.me",d:"Bitcoin chain analysis with change detection.",p:"free"},
+  {n:"Flightradar24",c:"transport",u:"https://www.flightradar24.com",d:"Live and historical flight tracking by tail number.",p:"paid"},
+  {n:"ADS-B Exchange",c:"transport",u:"https://globe.adsbexchange.com",d:"Unfiltered ADS-B, including blocked aircraft.",p:"free"},
+  {n:"MarineTraffic",c:"transport",u:"https://www.marinetraffic.com",d:"Vessel positions and port calls.",p:"paid"},
+  {n:"VesselFinder",c:"transport",u:"https://www.vesselfinder.com",d:"Alternative AIS view with free vessel details.",p:"free"},
+  {n:"Wayback Machine",c:"archive",u:"https://web.archive.org",d:"Historical snapshots. Archive before you cite.",p:"free"},
+  {n:"archive.today",c:"archive",u:"https://archive.ph",d:"On-demand snapshot that survives the original going dark.",p:"free"},
+  {n:"CachedView",c:"archive",u:"https://cachedview.nl",d:"Jump to cached copies across engines.",p:"free"},
+  {n:"Conifer",c:"archive",u:"https://conifer.rhizome.org",d:"Archives dynamic, JS-heavy pages other tools break on.",p:"free"},
+  {n:"Jimpl",c:"meta",u:"https://jimpl.com",d:"Read EXIF, GPS, and device data from an upload.",p:"free"},
+  {n:"ExifTool",c:"meta",u:"https://exiftool.org",d:"The command-line standard for metadata. Everything else is a wrapper.",p:"free"},
+  {n:"Metadata2Go",c:"meta",u:"https://www.metadata2go.com",d:"Online metadata reader for images and documents.",p:"free"},
+  {n:"Aperi'Solve",c:"meta",u:"https://www.aperisolve.com",d:"Steganography and layer analysis for images.",p:"free"},
+  {n:"Maltego",c:"automate",u:"https://www.maltego.com",d:"Graph-based link analysis. Free Community edition.",p:"paid"},
+  {n:"SpiderFoot",c:"automate",u:"https://www.spiderfoot.net",d:"Automated recon across 200+ modules.",p:"free"},
+  {n:"Recon-ng",c:"automate",u:"https://github.com/lanmaster53/recon-ng",d:"Modular CLI framework, Metasploit-style.",p:"free"},
+  {n:"theHarvester",c:"automate",u:"https://github.com/laramies/theHarvester",d:"Emails, hosts, and names from public sources.",p:"free"},
+  {n:"Hunchly",c:"automate",u:"https://www.hunch.ly",d:"Auto-captures every page you visit with a hash chain.",p:"paid"},
+  {n:"OSINT Framework",c:"automate",u:"https://osintframework.com",d:"The classic branching tree. Dated, still a decent map.",p:"free"},
+  {n:"Bellingcat Toolkit",c:"automate",u:"https://bellingcat.gitbook.io/toolkit",d:"Curated by people who verify things for a living.",p:"free"},
+  {n:"awesome-osint",c:"automate",u:"https://github.com/jivoi/awesome-osint",d:"Enormous link list. Overwhelming on purpose.",p:"free"}
+];
+
+var GUIDES = [
+  {
+    id:"workflow", t:"The method: five steps, no skipping", k:"foundations", read:"6 min",
+    sum:"A repeatable loop that stops you drowning in tabs. Breadth, then depth, then proof.",
+    intro:"Every failed investigation has the same shape. Someone opened forty tabs, found a name that might match, and called it a person. This loop exists to stop that.",
+    blocks:[
+      {t:"h", v:"1. Define the question"},
+      {t:"p", v:"Write one sentence with a checkable answer. \"Who is this person\" is a vibe. \"Which company employs them right now\" is a question. The narrower the sentence, the fewer wasted hours."},
+      {t:"note", h:"Do this first", v:"Open the case notes page and paste the question at the top. You will re-read it at 1am, three pivots away from where you started."},
+      {t:"h", v:"2. Inventory what you hold"},
+      {t:"p", v:"Name variants, handles, emails, phone, employer, city, photo, any document. Empty boxes aren't failures, they're your task list. This is also when you timestamp everything."},
+      {t:"h", v:"3. Enumerate broadly"},
+      {t:"p", v:"Run the cheap, wide passes before anything clever: handle reuse, email registration checks, domain records, registry filings. You are building candidates, not conclusions."},
+      {t:"tools", v:["WhatsMyName","Holehe","crt.sh","OpenCorporates"]},
+      {t:"h", v:"4. Correlate, then verify"},
+      {t:"p", v:"A shared handle is a hypothesis. Confirmation lives in the details: avatar reuse, bio fragments, mutual connections, writing style, posting rhythm, timezone. Two independent signals minimum before you merge two identities."},
+      {t:"h", v:"5. Preserve and report"},
+      {t:"p", v:"Archive the page, screenshot it, hash it, note the timestamp. Then write the report as claim, source, confidence. Not as a story."},
+      {t:"note", h:"Confidence language", v:"\"Confirmed\" means two independent primary sources. \"Probable\" means strong but single-source. \"Possible\" means it fits and nothing contradicts it. Use the words correctly and people trust the rest."}
+    ]
+  },
+  {
+    id:"dorking", t:"Google dorking without the mystique", k:"search", read:"9 min",
+    sum:"Operators, real query patterns, and the discipline that keeps them from returning junk.",
+    intro:"A dork is just a query with structure. Google's index is a database of everything anyone failed to hide, and the operators below let you address fields in it directly.",
+    blocks:[
+      {t:"h", v:"The operators that matter"},
+      {t:"kv", v:[["site:","Restrict to one domain. <code>site:acme.io</code>"],["filetype:","Only that format. <code>filetype:xlsx</code>, <code>filetype:pdf</code>"],["intitle:","Word in the page title. <code>intitle:resume</code>"],["inurl:","Word in the URL path. <code>inurl:staff</code>"],["intext:","Word in the body only, skipping title and links"],["\" \"","Exact phrase. Kills fuzzy matching."],["-","Exclude. <code>-site:pinterest.com</code> saves hours."],["OR","Either term. Must be uppercase."],["AROUND(n)","Terms within n words of each other"],["before: / after:","Date-bounded results, <code>YYYY-MM-DD</code>"],["*","Wildcard inside a phrase. <code>\"* at Acme\"</code>"]]},
+      {t:"note", h:"Stack, don't pile", v:"Two or three operators is the sweet spot. Five gets you a wall of zero results. Start broad, tighten one clause at a time, and watch which clause kills the result set."},
+      {t:"h", v:"People"},
+      {t:"p", v:"The pattern is a name, plus something only they'd have. An employer, a niche interest, a handle, a file they published."},
+      {t:"dorks", v:["\"Jane Doe\" (resume OR CV) filetype:pdf","\"Jane Doe\" site:linkedin.com/in","\"Jane Doe\" AROUND(3) (email OR phone)","\"Jane Doe\" (site:gov OR site:edu)","\"Jane Doe\" -site:pinterest.com -site:facebook.com"]},
+      {t:"h", v:"Contact details"},
+      {t:"p", v:"Company email patterns leak through documents. Spreadsheets and mail archives are the jackpot, because nobody scrubs them before publishing."},
+      {t:"dorks", v:["\"@acme.io\" filetype:xlsx","\"@acme.io\" (site:pastebin.com OR site:scribd.com)","site:acme.io \"@\" filetype:csv","\"acme.io\" \"email\" \"contact\" intitle:index"]},
+      {t:"h", v:"Exposed directories and files"},
+      {t:"p", v:"Misconfigured servers hand you whole trees. Combine <code>intitle:index.of</code> with a subject keyword."},
+      {t:"dorks", v:["intitle:\"index of\" \"acme\"","site:acme.io filetype:pdf","site:acme.io inurl:backup","site:acme.io ext:sql OR ext:env"]},
+      {t:"h", v:"Other engines, other indexes"},
+      {t:"p", v:"Google is not the internet. Yandex indexes the Russian-speaking web and searches faces better than anyone. Bing sometimes surfaces what Google buries. DuckDuckGo is good for clean, un-personalised results."},
+      {t:"tools", v:["Google Lens","Yandex Images","Bing Visual Search"]},
+      {t:"note", h:"The trap", v:"Personalised results are a lie. Use <code>&amp;pws=0</code> on Google, a private window, or a different engine entirely, or you'll keep seeing what Google thinks you want."}
+    ]
+  },
+  {
+    id:"usernames", t:"Handles: the laziest pivot there is", k:"identity", read:"5 min",
+    sum:"Why handle reuse is the highest-yield lead, and how to confirm it's the same human.",
+    intro:"People are lazy. A handle used on GitHub is usually the handle on a forum, a marketplace, and a game launcher. That's a gift, and a trap, because plenty of handles are collisions.",
+    blocks:[
+      {t:"h", v:"Enumerate first"},
+      {t:"p", v:"Run the handle through an enumerator and keep every hit with a timestamp. Don't curate yet. Collect."},
+      {t:"tools", v:["Sherlock","WhatsMyName","Maigret","Namechk"]},
+      {t:"h", v:"Then score the hits"},
+      {t:"p", v:"Sort into confirmed, probable, and noise. The signals below separate a real pivot from a coincidence."},
+      {t:"kv", v:[["Avatar","Same image, or the same image cropped and re-encoded"],["Bio fragments","Same niche phrase, same link, same joke"],["Cross-links","The account links to the other one"],["Naming","Same handle <em>and</em> same display name"],["Timing","Registration dates cluster; activity hours match a timezone"],["Circle","Mutual follows with already-confirmed accounts"]]},
+      {t:"note", h:"Register-date clustering", v:"A person who picks a handle in 2016 tends to claim it in bursts across many sites in one week. A 12-year spread with the same handle is usually two different people."},
+      {t:"h", v:"When the handle is taken everywhere"},
+      {t:"p", v:"Variants: underscores, dots, digits, doubled letters, the site name appended. Run each variant through the enumerator, then check the <em>display name</em> and avatar against the confirmed anchor."},
+      {t:"h", v:"Profile archaeology"},
+      {t:"p", v:"Old posts, edited bios, and deleted threads live in the Wayback Machine and archive.today. Check for snapshots of every confirmed profile. The embarrassing material is usually pre-edit."},
+      {t:"tools", v:["Wayback Machine","archive.today"]}
+    ]
+  },
+  {
+    id:"socials", t:"Platform by platform, done right", k:"social", read:"8 min",
+    sum:"What each network leaks, which URL tricks still work, and how not to leave footprints.",
+    intro:"Every platform leaks something different. The trick is knowing which field to pull, and browsing logged out so the subject doesn't see your face in their viewer list.",
+    blocks:[
+      {t:"note", h:"Golden rule", v:"Never view a target's profile from your real account. LinkedIn shows viewers by name. Use a sock puppet with a plausible history, or logged-out with a container tab."},
+      {t:"h", v:"LinkedIn"},
+      {t:"p", v:"Employment history, education, colleagues, endorsements, and the people who wrote recommendations, which is a free org chart. Google indexes public profiles, so <code>site:linkedin.com/in</code> beats the site's own search. Company pages list headcount growth, which dates hiring waves."},
+      {t:"h", v:"Instagram"},
+      {t:"p", v:"The grid is the least interesting part. Check tagged photos, the following list, and the earliest posts. Location tags and shop tags leak places. Story highlights survive longer than stories."},
+      {t:"h", v:"X / Twitter"},
+      {t:"p", v:"Advanced search is the tool: <code>from:handle since:2019-01-01</code>, <code>filter:media</code>, <code>geocode:</code>. Old replies reveal who they actually talk to. Deleted tweets often survive in thread screenshots posted by others."},
+      {t:"h", v:"Facebook"},
+      {t:"p", v:"Life events, family links, old check-ins, and group memberships. Photos carry uploader names, and the <em>tagged by</em> field is a relationship map."},
+      {t:"h", v:"Reddit"},
+      {t:"p", v:"Comment history is a personality transcript. Read the subreddits first, they narrow geography, profession, and hobbies fast. Use a <code>site:reddit.com</code> dork rather than the in-site search, which is weak."},
+      {t:"h", v:"TikTok"},
+      {t:"p", v:"Backgrounds beat captions: rooms, views, shop signage, number plates. Duets and stitches show the social circle. Comments on their own videos are frequently from people who know them offline."},
+      {t:"h", v:"Telegram"},
+      {t:"p", v:"Public channels render at <code>t.me/s/channelname</code> with no account. Message IDs are sequential, so gaps mean deletions."},
+      {t:"h", v:"GitHub"},
+      {t:"p", v:"Commit metadata holds real names and emails. Org membership shows employer. The profile's website field is a self-declared pivot. Fork lists reveal interests."},
+      {t:"h", v:"Fediverse and Bluesky"},
+      {t:"p", v:"Handles are instance-scoped, so <code>@name@instance.tld</code>. Grab the instance to find the community. Bluesky's AT Protocol is public and queryable."}
+    ]
+  },
+  {
+    id:"images", t:"Reverse image, EXIF, and geolocation", k:"verification", read:"8 min",
+    sum:"Provenance, metadata, shadow math, and the exact order to run them in.",
+    intro:"A photo is evidence until someone proves it isn't. Reverse search establishes where it's been, metadata tells you what it is, and geometry tells you where it was taken.",
+    blocks:[
+      {t:"h", v:"Step 1. Hash and metadata"},
+      {t:"p", v:"Before anything else, pull EXIF. GPS, device model, capture time, editing software. Then hash the file so you can prove you didn't alter it. Social platforms strip most metadata on upload, so always try to get the original."},
+      {t:"tools", v:["Jimpl","ExifTool","Metadata2Go"]},
+      {t:"h", v:"Step 2. Reverse search, widest first"},
+      {t:"p", v:"TinEye gives you earliest-use and exact matches. Yandex is strongest on faces. Google Lens is strongest overall and can crop to a region. Run all three, each has a different index."},
+      {t:"tools", v:["TinEye","Yandex Images","Google Lens","Bing Visual Search","PimEyes"]},
+      {t:"h", v:"Step 3. Is it manipulated?"},
+      {t:"p", v:"Error-level analysis shows resaved regions. Clone detection finds copy-pasted pixels. Look at the compression noise around any object that matters."},
+      {t:"tools", v:["Forensically","FotoForensics"]},
+      {t:"note", h:"ELA isn't proof", v:"Error-level analysis highlights differences in compression history, not lies. A perfectly honest photo saved twice looks \"tampered\". Treat it as a pointer, not a verdict."},
+      {t:"h", v:"Step 4. Geolocate"},
+      {t:"p", v:"Match ridgelines, signage, road markings, vegetation, plate formats, and shadow angles. Overlay the horizon in Google Earth. Overpass finds odd infrastructure by tag. Mapillary covers what Street View doesn't."},
+      {t:"tools", v:["Google Earth","PeakVisor","Overpass Turbo","Mapillary","Wikimapia"]},
+      {t:"h", v:"Step 5. Chronolocate"},
+      {t:"p", v:"SunCalc gives azimuth and elevation for any coordinate and date. A shadow's length and direction pins the hour. Cross-check with historical satellite passes on Sentinel-2: construction progress, foliage, snow."},
+      {t:"tools", v:["SunCalc","Sentinel Hub Playground"]},
+      {t:"h", v:"Video"},
+      {t:"p", v:"Keyframe the clip, reverse-search the frames, and check for repeated frames or loop seams. InVID automates the extraction and adds a magnifier."},
+      {t:"tools", v:["InVID"]}
+    ]
+  },
+  {
+    id:"infra", t:"Domains, DNS, and exposed services", k:"infrastructure", read:"7 min",
+    sum:"Registration data, certificate logs, and the hosts nobody meant to publish.",
+    intro:"A domain is a paper trail with a billing address. Even behind WHOIS privacy, the certificate logs and DNS history stay public forever.",
+    blocks:[
+      {t:"h", v:"Registration and history"},
+      {t:"p", v:"RDAP via ICANN is authoritative. Registrar, creation date, nameservers, and sometimes an org. SecurityTrails adds historical records for what's since been hidden."},
+      {t:"tools", v:["ICANN Lookup","Who.is","SecurityTrails"]},
+      {t:"h", v:"Certificate transparency"},
+      {t:"p", v:"Every TLS certificate is logged publicly. <code>crt.sh</code> for a domain returns subdomains that appear nowhere else, including staging boxes and internal tooling."},
+      {t:"tools", v:["crt.sh"]},
+      {t:"h", v:"DNS enumeration"},
+      {t:"p", v:"MX records name the mail provider. TXT records leak SPF ranges, verification tokens, and sometimes internal service names. Subdomain brute force fills the rest."},
+      {t:"tools", v:["DNSDumpster","ViewDNS","urlscan.io"]},
+      {t:"h", v:"Services on the wire"},
+      {t:"p", v:"Shodan and Censys index banners: software versions, TLS subjects, default pages. Filter by org, ASN, or product. Netlas and FOFA cover different ranges."},
+      {t:"tools", v:["Shodan","Censys","Netlas","FOFA","GreyNoise"]},
+      {t:"note", h:"Stay polite", v:"Banner grabs and a few hundred requests are fine. A full port sweep on shared hosting at 3pm is how you get rate-limited for a week."},
+      {t:"h", v:"Ownership"},
+      {t:"p", v:"Map the netblock with BGP data, then tie the ASN to a company. Cross-reference with corporate filings. Infrastructure and ownership usually rhyme."},
+      {t:"tools", v:["Hurricane Electric BGP","OpenCorporates"]}
+    ]
+  },
+  {
+    id:"records", t:"Public records, courts, and corporates", k:"records", read:"7 min",
+    sum:"The boring databases that settle arguments. Free, official, criminally underused.",
+    intro:"Everything here is published by a government or a registry on purpose. It's slower than a people-search site and roughly nine times more accurate.",
+    blocks:[
+      {t:"h", v:"People aggregators, used as an index"},
+      {t:"p", v:"These sites compile public records and mix up relatives constantly. Treat a hit as a lead, then confirm against the county or registry it came from."},
+      {t:"tools", v:["TruePeopleSearch","FastPeopleSearch","That'sThem","Whitepages"]},
+      {t:"h", v:"Courts"},
+      {t:"p", v:"Federal dockets live in PACER and are mirrored free through RECAP on CourtListener. State trial courts are county-level and vary wildly. Many have free portals, some charge, a few have nothing online. Search by full name plus county."},
+      {t:"tools", v:["CourtListener","PACER","UniCourt","Trellis"]},
+      {t:"h", v:"Property and tax"},
+      {t:"p", v:"County assessor and recorder portals carry owner names, sale prices, deed dates, and parcel maps. Start at the county site, not a reseller. Homestead exemptions imply primary residence."},
+      {t:"h", v:"Corporates"},
+      {t:"p", v:"OpenCorporates and the national registries give officers, directors, incorporation dates, and filing history. In the UK, Companies House also publishes persons with significant control. In the US, SEC EDGAR holds full-text filings including exhibits, and the exhibits are where the good stuff hides."},
+      {t:"tools", v:["OpenCorporates","Companies House","SEC EDGAR","OpenOwnership"]},
+      {t:"note", h:"Read the officers list", v:"Company officers are the cheapest org chart in existence. Cross-reference names against other companies at the same address. That's how shell clusters get found."},
+      {t:"h", v:"Leaked documents"},
+      {t:"p", v:"OCCRP Aleph indexes 100+ jurisdictions of public and leaked material with entity resolution. Free account, real full-text search."},
+      {t:"tools", v:["OCCRP Aleph"]},
+      {t:"h", v:"Genealogy"},
+      {t:"p", v:"Birth, marriage, and census records resolve name variants and family structures. Free and surprisingly deep."},
+      {t:"tools", v:["FamilySearch","Find a Grave"]}
+    ]
+  },
+  {
+    id:"archives", t:"Archiving and deleted content", k:"preservation", read:"4 min",
+    sum:"Because the page you're reading will be gone by Thursday.",
+    intro:"Nothing on the open web is permanent, and the most useful version of a page is usually the one that got taken down. Archive on sight.",
+    blocks:[
+      {t:"h", v:"Snapshot immediately"},
+      {t:"p", v:"The moment a page matters, push it to archive.today. It renders on demand and survives the original going dark. Wayback is better for history, archive.today is better for today."},
+      {t:"tools", v:["archive.today","Wayback Machine"]},
+      {t:"h", v:"Recover what's already gone"},
+      {t:"p", v:"Wayback's calendar shows every capture. Look for the oldest snapshot. Pre-edit bios and pre-deletion posts are the point. CachedView aggregates engine caches for recent removals."},
+      {t:"tools", v:["CachedView","Conifer"]},
+      {t:"note", h:"Cite the snapshot, not the site", v:"A report linking to a live URL proves nothing in six months. Link the archive copy with its timestamp."},
+      {t:"h", v:"Your own chain"},
+      {t:"p", v:"Screenshots with the URL bar and system clock visible, filenames carrying the capture date, and a hash of each file. That's the minimum for anything you might have to defend."},
+      {t:"tools", v:["Hunchly"]}
+    ]
+  },
+  {
+    id:"opsec", t:"OPSEC for the researcher", k:"foundations", read:"6 min",
+    sum:"Sock puppets, containers, and not lighting yourself up while you work.",
+    intro:"Your own footprint is the biggest hole in most investigations. Wrong account, wrong timezone, and the subject knows they're being looked at.",
+    blocks:[
+      {t:"h", v:"Separate identities"},
+      {t:"p", v:"A research account needs a plausible history before you use it: a photo, a couple of posts, a follow list. A blank account created this morning screams \"investigator\". Build it weeks ahead and warm it up on unrelated things."},
+      {t:"h", v:"Separate browsers"},
+      {t:"p", v:"One browser profile per identity, or Firefox containers. Never mix. The moment you log into the wrong profile, LinkedIn tells the subject exactly who you are."},
+      {t:"h", v:"Separate network"},
+      {t:"p", v:"A VPN or residential proxy hides your origin, but it also changes your apparent timezone and language, which shows up in results. Keep the exit country stable and consistent with the persona."},
+      {t:"note", h:"The obvious tell", v:"Viewing a profile at 3am local time from a country the persona claims to live in is fine. Viewing it at 3am from a datacentre IP range is not."},
+      {t:"h", v:"Hygiene"},
+      {t:"kv", v:[["Link shorteners","Reveal clicks and referrers. Never send one"],["Screenshots","Check for your own name in a toolbar"],["PDF metadata","Your author name ships with the file"],["Clipboard","Clear it after pasting credentials"],["Timestamps","Your notes reveal your timezone; normalise them"]]},
+      {t:"h", v:"Assume the subject is watching"},
+      {t:"p", v:"Public profiles, view counters, and follow notifications are all signals. Plan the order of your visits: read the archive before you touch the live page."}
+    ]
+  }
+];
+
+var ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+function guideRow(g, i){
+  return '<a class="row" href="#' + g.id + '" data-nav="guide" data-guide="' + g.id + '">' +
+    '<span class="rn">' + (ROMAN[i] || i+1) + '</span>' +
+    '<div><p class="rt">' + esc(g.t) + '</p><p class="rs">' + esc(g.sum) + '</p></div>' +
+    '<span class="rmeta"><b>' + esc(g.k) + '</b>' + esc(g.read) + '</span></a>';
+}
+$("#guideList").innerHTML = GUIDES.map(guideRow).join("");
+$("#homeGuides").innerHTML = GUIDES.slice(0,4).map(guideRow).join("");
+$("#statTools").textContent = TOOLS.length;
+$("#statGuides").textContent = GUIDES.length;
+
+function toolByName(n){ for(var i=0;i<TOOLS.length;i++){ if(TOOLS[i].n===n) return TOOLS[i]; } return null; }
+
+function renderGuide(id){
+  var idx = -1;
+  for(var i=0;i<GUIDES.length;i++){ if(GUIDES[i].id===id) idx = i; }
+  if(idx < 0){ go("guides"); return; }
+  var g = GUIDES[idx];
+  var html = '<span class="kicker">' + esc(g.k) + ' / ' + esc(g.read) + '</span>' +
+    '<h1>' + esc(g.t) + '</h1><p class="lede">' + esc(g.intro) + '</p><hr>';
+  g.blocks.forEach(function(b){
+    if(b.t==="p") html += '<p>' + b.v + '</p>';
+    else if(b.t==="h") html += '<h3>' + esc(b.v) + '</h3>';
+    else if(b.t==="note") html += '<div class="note"><strong>' + esc(b.h) + '</strong><p>' + b.v + '</p></div>';
+    else if(b.t==="kv"){
+      html += '<dl class="kv">';
+      b.v.forEach(function(p){ html += '<dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd>'; });
+      html += '</dl>';
+    }
+    else if(b.t==="dorks"){
+      b.v.forEach(function(d){
+        html += '<div class="dork"><code>' + esc(d) + '</code><div class="act">' +
+          '<button data-copy="' + esc(d) + '" aria-label="Copy query">cp</button>' +
+          '<a href="https://www.google.com/search?q=' + encodeURIComponent(d) + '" target="_blank" rel="noopener" aria-label="Run on Google">↗</a></div></div>';
+      });
+    }
+    else if(b.t==="tools"){
+      html += '<div class="tlinks">';
+      b.v.forEach(function(n){
+        var t = toolByName(n);
+        if(t) html += '<a href="' + t.u + '" target="_blank" rel="noopener">' + esc(t.n) + ' ↗</a>';
+      });
+      html += '</div>';
+    }
+  });
+  var next = GUIDES[idx+1];
+  html += '<hr><div class="acts">' +
+    (next ? '<a class="btn" href="#' + next.id + '" data-nav="guide" data-guide="' + next.id + '">Next: ' + esc(next.t.split(":")[0]) + ' →</a>' : '') +
+    '<a class="btn" href="#guides" data-nav="guides">All guides</a></div>';
+  $("#guideBody").innerHTML = html;
+  document.title = "mlllosvn osint / " + g.t;
+}
+
+var activeCat = "all", query = "";
+function renderFilters(){
+  $("#toolFilters").innerHTML = CATS.map(function(c){
+    return '<button data-cat="' + c[0] + '" aria-pressed="' + (activeCat===c[0]) + '">' + esc(c[1]) + '</button>';
+  }).join("");
+}
+renderFilters();
+
+function renderTools(){
+  var q = query.trim().toLowerCase();
+  var list = TOOLS.filter(function(t){
+    if(activeCat !== "all" && t.c !== activeCat) return false;
+    if(!q) return true;
+    return (t.n + " " + t.d + " " + t.c).toLowerCase().indexOf(q) > -1;
+  });
+  $("#toolCount").textContent = list.length + " / " + TOOLS.length + " tools" + (q ? ' · "' + query + '"' : "");
+  if(!list.length){
+    $("#toolList").innerHTML = '<div class="empty"><h3>Nothing. Squat.</h3><p>Try a different word, or clear the filter.</p></div>';
+    return;
+  }
+  var html = '<div class="tgrid">';
+  list.forEach(function(t){
+    var host = t.u.replace(/^https?:\/\//,"").split("/")[0];
+    html += '<div class="tool"><div class="thead"><span class="tname">' + esc(t.n) + '</span>' +
+      '<span class="tag ' + t.p + '">' + t.p + '</span></div>' +
+      '<p class="tdesc">' + esc(t.d) + '</p>' +
+      '<div class="tfoot"><span class="host">' + esc(host) + '</span>' +
+      '<button data-copy="' + esc(t.u) + '" aria-label="Copy URL for ' + esc(t.n) + '">cp</button>' +
+      '<a href="' + t.u + '" target="_blank" rel="noopener" aria-label="Open ' + esc(t.n) + '">↗</a></div></div>';
+  });
+  html += '</div>';
+  $("#toolList").innerHTML = html;
+}
+renderTools();
+
+$("#toolSearch").addEventListener("input", function(e){ query = e.target.value; renderTools(); });
+$("#toolFilters").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-cat]"); if(!b) return;
+  activeCat = b.getAttribute("data-cat"); renderFilters(); renderTools();
+});
+
+var PATTERNS = {
+  person: [
+    '"{v}"','"{v}" site:linkedin.com/in','"{v}" (resume OR CV) filetype:pdf',
+    '"{v}" AROUND(4) (email OR phone OR address)','"{v}" -site:pinterest.com -site:facebook.com',
+    '"{v}" (site:gov OR site:edu OR site:ac.uk)','"{v}" intitle:resume','"{v}" site:instagram.com',
+    '"{v}" (site:reddit.com OR site:news.ycombinator.com)','"{v}" filetype:pdf',
+    '"{v}" site:courtlistener.com','"{v}" AROUND(3) ("born" OR "graduated" OR "married")'
+  ],
+  company: [
+    '"{v}"','"{v}" site:opencorporates.com','"{v}" (site:sec.gov OR site:companieshouse.gov.uk)',
+    '"{v}" AROUND(4) (CEO OR founder OR director)','"{v}" filetype:pdf (annualreport OR prospectus)',
+    '"{v}" "@" filetype:xlsx','site:{v} intitle:"index of"','"{v}" AROUND(3) (lawsuit OR filed OR complaint)',
+    '"{v}" site:linkedin.com/company','"{v}" (site:crunchbase.com OR site:pitchbook.com)',
+    '"{v}" AROUND(3) ("registered office" OR "incorporated")'
+  ],
+  email: [
+    '"{v}"','"{v}" -site:facebook.com','"{v}" filetype:pdf','"{v}" site:pastebin.com',
+    '"{v}" (site:github.com OR site:gitlab.com)','"{v}" AROUND(5) (password OR username OR leaked)',
+    '"{v}" site:scribd.com','"{v}" intitle:"index of"'
+  ],
+  domain: [
+    'site:{v}','site:{v} filetype:pdf','site:{v} inurl:admin','site:{v} intitle:"index of"',
+    'site:{v} ext:sql OR ext:env OR ext:bak','site:*.{v} -www',
+    '"{v}" AROUND(3) (whois OR registrar OR "created")','link:{v}'
+  ],
+  username: [
+    '"{v}"','"{v}" -site:instagram.com -site:twitter.com','"{v}" site:github.com',
+    '"{v}" site:reddit.com/user','"{v}" site:medium.com','"{v}" site:keybase.io',
+    'intitle:"{v}"','"{v}" filetype:pdf'
+  ],
+  document: [
+    '"{v}" filetype:pdf','"{v}" filetype:xlsx OR filetype:csv','"{v}" filetype:docx OR filetype:pptx',
+    '"{v}" intitle:"index of" filetype:pdf','"{v}" site:scribd.com','"{v}" site:docslide.net',
+    '"{v}" ("confidential" OR "internal use only")'
+  ],
+  social: [
+    'site:instagram.com "{v}"','site:facebook.com "{v}"','site:tiktok.com "{v}"','site:x.com "{v}"',
+    'site:linkedin.com/in "{v}"','site:reddit.com "{v}"','site:youtube.com "{v}"','site:threads.net "{v}"'
+  ]
+};
+var ENGINES = {
+  google:"https://www.google.com/search?q=", bing:"https://www.bing.com/search?q=",
+  yandex:"https://yandex.com/search/?text=", ddg:"https://duckduckgo.com/?q="
+};
+var lastDorks = [];
+
+function generateDorks(){
+  var v = $("#dorkValue").value.trim();
+  var type = $("#dorkTarget").value;
+  var eng = ENGINES[$("#dorkEngine").value];
+  if(!v){ toast("type something first"); $("#dorkValue").focus(); return; }
+  var list = PATTERNS[type].map(function(p){ return p.replace(/\{v\}/g, v); });
+  lastDorks = list;
+  $("#copyAllBtn").disabled = false;
+  $("#dorkOut").innerHTML = '<p class="tcount" style="padding-left:0;border:none">' + list.length + ' queries · ' + esc(type) + '</p>' +
+    '<div>' + list.map(function(d){
+      return '<div class="dork"><code>' + esc(d) + '</code><div class="act">' +
+        '<button data-copy="' + esc(d) + '" aria-label="Copy query">cp</button>' +
+        '<a href="' + eng + encodeURIComponent(d) + '" target="_blank" rel="noopener" aria-label="Run query">↗</a></div></div>';
+    }).join("") + '</div>';
+}
+$("#genBtn").addEventListener("click", generateDorks);
+$("#dorkValue").addEventListener("keydown", function(e){ if(e.key==="Enter") generateDorks(); });
+$("#copyAllBtn").addEventListener("click", function(){ copy(lastDorks.join("\n"), "all " + lastDorks.length + " copied"); });
+$("#resetDork").addEventListener("click", function(){
+  $("#dorkValue").value = ""; $("#dorkOut").innerHTML = ""; lastDorks = [];
+  $("#copyAllBtn").disabled = true; $("#dorkValue").focus();
+});
+
+var CHECKS = [
+  "Define the question as one checkable sentence",
+  "Inventory what you already know (and timestamp it)",
+  "Confirm every name variant and spelling",
+  "Screenshot and archive the anchor profile",
+  "Archive every page before you rely on it",
+  "Enumerate handle reuse across platforms",
+  "Reverse-search the profile photo",
+  "Pull EXIF from every downloaded image",
+  "Map the company email pattern",
+  "Check breach indexes for the address",
+  "Search court dockets (federal and county)",
+  "Search corporate registries and officers lists",
+  "Trace the domain: RDAP, crt.sh, DNS history",
+  "Check Shodan and Censys for exposed services",
+  "Chronolocate the strongest photo",
+  "Score each identity match: confirmed / probable / noise",
+  "Log contradictions and gaps explicitly",
+  "Write the report as claim, source, confidence"
+];
+var checkState = {};
+try { checkState = JSON.parse(localStorage.getItem("trace.checks") || "{}"); } catch(e){ checkState = {}; }
+
+function renderChecks(){
+  $("#checkList").innerHTML = CHECKS.map(function(c,i){
+    return '<label class="check"><input type="checkbox" data-i="' + i + '"' + (checkState[i] ? " checked" : "") + '>' +
+      '<span class="box">✕</span><span class="txt">' + esc(c) + '</span></label>';
+  }).join("");
+  updateProgress();
+}
+function updateProgress(){
+  var done = Object.keys(checkState).filter(function(k){ return checkState[k]; }).length;
+  var pct = Math.round(done / CHECKS.length * 100);
+  $("#progBar").style.width = pct + "%";
+  $("#progWrap").setAttribute("aria-valuenow", pct);
+  $("#progLabel").textContent = done + " / " + CHECKS.length + (done === CHECKS.length ? " · done, go write it up" : "");
+  try { localStorage.setItem("trace.checks", JSON.stringify(checkState)); } catch(e){}
+}
+$("#checkList").addEventListener("change", function(e){
+  var i = e.target.getAttribute("data-i"); if(i === null) return;
+  checkState[i] = e.target.checked;
+  if(e.target.checked) toast("logged");
+  updateProgress();
+});
+$("#resetCheck").addEventListener("click", function(){ checkState = {}; renderChecks(); toast("reset"); });
+renderChecks();
+
+var noteArea = $("#noteArea");
+try { noteArea.value = localStorage.getItem("trace.notes") || ""; } catch(e){}
+var noteTimer;
+function saveNote(silent){
+  try { localStorage.setItem("trace.notes", noteArea.value); } catch(e){}
+  $("#noteStatus").textContent = "saved " + new Date().toLocaleTimeString() + " · local only";
+  if(!silent) toast("saved");
+}
+noteArea.addEventListener("input", function(){
+  clearTimeout(noteTimer);
+  $("#noteStatus").textContent = "unsaved changes";
+  noteTimer = setTimeout(function(){ saveNote(true); }, 700);
+});
+$("#saveNote").addEventListener("click", function(){ saveNote(false); });
+$("#exportNote").addEventListener("click", function(){
+  if(!noteArea.value.trim()){ toast("notes empty"); return; }
+  var blob = new Blob([noteArea.value], {type:"text/plain"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mlllosvn-notes-" + new Date().toISOString().slice(0,10) + ".txt";
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("notes downloaded");
+});
+$("#clearNote").addEventListener("click", function(){
+  if(!noteArea.value.trim()){ toast("already empty"); return; }
+  if(confirm("Clear all notes? Can't be undone.")){ noteArea.value = ""; saveNote(true); toast("cleared"); }
+});
+
+function go(view, guideId){
+  $$(".view").forEach(function(v){ v.classList.remove("is-active"); });
+  var target = document.querySelector('[data-view="' + view + '"]');
+  if(!target) return;
+  target.classList.add("is-active");
+  $$(".index a").forEach(function(a){ a.removeAttribute("aria-current"); });
+  var activeNav = document.querySelector('.index a[data-nav="' + view + '"]') ||
+    document.querySelector('.index a[data-guide="' + (guideId||"") + '"]');
+  if(activeNav) activeNav.setAttribute("aria-current", "page");
+  window.scrollTo(0, 0);
+  document.title = "mlllosvn osint";
+  if(view === "guide" && guideId) document.title = "mlllosvn osint / " + guideId;
+}
+function route(){
+  var hash = (location.hash || "#home").slice(1);
+  var known = ["home","guides","guide","tools","builder","checklist","notes","legal"];
+  if(known.indexOf(hash) > -1){ go(hash); return; }
+  var g = GUIDES.filter(function(x){ return x.id === hash; })[0];
+  if(g){ renderGuide(g.id); go("guide", g.id); return; }
+  go("home");
+}
+window.addEventListener("hashchange", route);
+
+document.addEventListener("click", function(e){
+  var nav = e.target.closest("[data-nav]");
+  if(nav){
+    e.preventDefault();
+    var gid = nav.getAttribute("data-guide");
+    var v = nav.getAttribute("data-nav");
+    if(gid){ history.replaceState(null,"","#"+gid); renderGuide(gid); go("guide", gid); return; }
+    if(v === "guide"){ history.replaceState(null,"","#guides"); go("guides"); return; }
+    var h = (nav.getAttribute("href") || "#home").slice(1);
+    history.replaceState(null,"","#"+h); go(v);
+    return;
+  }
+  var cp = e.target.closest("[data-copy]");
+  if(cp){
+    copy(cp.getAttribute("data-copy"));
+    cp.classList.add("done");
+    setTimeout(function(){ cp.classList.remove("done"); }, 900);
+  }
+});
+
+var palette = $("#palette"), scrim = $("#scrim"), pInput = $("#paletteInput"), pList = $("#paletteList");
+var pIndex = -1, pResults = [];
+
+function buildIndex(){
+  var items = [];
+  GUIDES.forEach(function(g){ items.push({label:g.t, meta:"guide", act:function(){ history.replaceState(null,"","#"+g.id); renderGuide(g.id); go("guide",g.id); }}); });
+  TOOLS.forEach(function(t){ items.push({label:t.n, meta:"tool", act:function(){ window.open(t.u,"_blank","noopener"); }}); });
+  items.push({label:"Dork builder", meta:"page", act:function(){ history.replaceState(null,"","#builder"); go("builder"); }});
+  items.push({label:"Case checklist", meta:"page", act:function(){ history.replaceState(null,"","#checklist"); go("checklist"); }});
+  items.push({label:"Case notes", meta:"page", act:function(){ history.replaceState(null,"","#notes"); go("notes"); }});
+  items.push({label:"Rules and law", meta:"page", act:function(){ history.replaceState(null,"","#legal"); go("legal"); }});
+  return items;
+}
+var INDEX = buildIndex();
+
+function renderPalette(){
+  var q = pInput.value.trim().toLowerCase();
+  pResults = q ? INDEX.filter(function(i){ return i.label.toLowerCase().indexOf(q) > -1 || i.meta.indexOf(q) > -1; }).slice(0,10) : INDEX.slice(0,8);
+  pIndex = pResults.length ? 0 : -1;
+  if(!pResults.length){ pList.innerHTML = '<div class="empty" style="border:none"><p>nothing matches that</p></div>'; return; }
+  pList.innerHTML = pResults.map(function(r,i){
+    return '<button class="pitem' + (i===0?" sel":"") + '" data-pi="' + i + '"><span>' + esc(r.label) + '</span><span class="pm">' + esc(r.meta) + '</span></button>';
+  }).join("");
+}
+function openPalette(){
+  scrim.classList.add("on"); palette.classList.add("on");
+  pInput.value = ""; renderPalette();
+  setTimeout(function(){ pInput.focus(); }, 40);
+}
+function closePalette(){
+  scrim.classList.remove("on"); palette.classList.remove("on"); pInput.blur();
+}
+function runPalette(i){
+  if(i < 0 || !pResults[i]) return;
+  var act = pResults[i].act;
+  closePalette(); act();
+}
+$("#searchBtn").addEventListener("click", openPalette);
+scrim.addEventListener("click", closePalette);
+pInput.addEventListener("input", renderPalette);
+pInput.addEventListener("keydown", function(e){
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault();
+    if(!pResults.length) return;
+    pIndex = (pIndex + (e.key === "ArrowDown" ? 1 : -1) + pResults.length) % pResults.length;
+    $$(".pitem", pList).forEach(function(el,i){ el.classList.toggle("sel", i === pIndex); });
+    var sel = $(".pitem.sel", pList); if(sel) sel.scrollIntoView({block:"nearest"});
+  } else if(e.key === "Enter"){ e.preventDefault(); runPalette(pIndex); }
+  else if(e.key === "Escape"){ closePalette(); }
+});
+pList.addEventListener("click", function(e){
+  var b = e.target.closest("[data-pi]"); if(b) runPalette(parseInt(b.getAttribute("data-pi"),10));
+});
+document.addEventListener("keydown", function(e){
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); openPalette(); }
+  if(e.key === "Escape" && palette.classList.contains("on")) closePalette();
+  if(e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ e.preventDefault(); openPalette(); }
+});
+
+var FONT = "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap";
+
+function buildIndexHTML(){
+  var css = document.getElementById("app-style").textContent;
+  var js = document.getElementById("app-script").textContent;
+  var clone = document.getElementById("app-root").cloneNode(true);
+  ["#palette","#toasts","#scrim"].forEach(function(sel){
+    var n = clone.querySelector(sel); if(n) n.remove();
+  });
+  clone.querySelectorAll(".view").forEach(function(v){ v.classList.remove("is-active"); });
+  var home = clone.querySelector('[data-view="home"]'); if(home) home.classList.add("is-active");
+  clone.querySelectorAll("[aria-current]").forEach(function(a){ a.removeAttribute("aria-current"); });
+  var hnav = clone.querySelector('.index a[data-nav="home"]'); if(hnav) hnav.setAttribute("aria-current","page");
+  clone.querySelectorAll(".done").forEach(function(c){ c.classList.remove("done"); });
+  var out = '<!DOCTYPE html>\n<html lang="en">\n<head>\n' +
+    '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>mlllosvn osint</title>\n' +
+    '<meta name="description" content="mlllosvn osint: a hand-built index of free OSINT tools, Google dorking playbooks, and a dork builder. No accounts, no paywalls.">\n' +
+    '<meta name="theme-color" content="#0a0a09">\n' +
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+    '<link rel="stylesheet" href="' + FONT + '">\n' +
+    '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' fill=\'%230a0a09\'/%3E%3Cellipse cx=\'16\' cy=\'15\' rx=\'8\' ry=\'11\' fill=\'none\' stroke=\'%23a6a39b\'/%3E%3Cpath d=\'M9 27h14\' stroke=\'%23a6a39b\'/%3E%3Ctext x=\'16\' y=\'20\' font-family=\'Georgia,serif\' font-style=\'italic\' font-size=\'14\' font-weight=\'700\' text-anchor=\'middle\' fill=\'%23efede7\'%3EM%3C/text%3E%3C/svg%3E">\n' +
+    '<style>\n' + css + '\n</style>\n</head>\n<body style="margin:0">\n' +
+    clone.outerHTML + '\n<script>\n' + js + '\n<\/script>\n</body>\n</html>\n';
+  return out;
+}
+
+var README = [
+  "# mlllosvn osint",
+  "",
+  "Static, dependency-free: one `index.html`, everything inlined. Stone-dark monochrome, hard 1px grid, inscriptional type, Greek-key and glyph bands.",
+  "",
+  "## Files",
+  "- `index.html` — the whole site (HTML + CSS + JS, no build step)",
+  "- `README.md` — this file",
+  "",
+  "## Run locally",
+  "Open `index.html` in a browser.",
+  "",
+  "## Deploy",
+  "- **Netlify / Vercel / Cloudflare Pages** — drag the folder in. No build command, no env vars.",
+  "- **GitHub Pages** — push, then Settings → Pages → deploy from `main` / root.",
+  "- **Any static host or S3 bucket** — upload `index.html` as the index document.",
+  "",
+  "## Structure",
+  "- 9 guides, 90+ indexed tools, a dork generator, a persisted checklist, a local-only notes pad",
+  "- Hash router (`#tools`, `#builder`, ...) — zero server config",
+  "- Full-bleed grid from 1px gutters: `.cells` / `.list` / `.tgrid` use `gap:1px` over a line-coloured background",
+  "- Type: Cinzel (inscriptional caps) + EB Garamond (body). Loaded from Google Fonts.",
+  "",
+  "## Editing",
+  "- Colours: the `:root` block — monochrome only, no hues",
+  "- Ornament: `.band` glyph strips and `.meander` Greek-key rule (SVG data URI)",
+  "- Logo: the `.cart` cartouche in the masthead",
+  "- Tools: the `TOOLS` array (add `{n, c, u, d, p}`)",
+  "- Guides: the `GUIDES` array (`blocks` support `p`, `h`, `note`, `kv`, `dorks`, `tools`)",
+  "- Checklist: the `CHECKS` array",
+  "",
+  "## Notes",
+  "All data lives in `localStorage`. No analytics, no cookies, no network calls except outbound tool links and the two Google Fonts files.",
+  "",
+  "Third-party tool accuracy drifts. URLs were current at build time."
+].join("\n");
+
+function loadJSZip(){
+  return new Promise(function(res, rej){
+    if(window.JSZip) return res(window.JSZip);
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    s.onload = function(){ res(window.JSZip); };
+    s.onerror = function(){ rej(new Error("cdn")); };
+    document.head.appendChild(s);
+  });
+}
+
+$("#downloadBtn").addEventListener("click", function(){
+  var btn = this;
+  var html;
+  try { html = buildIndexHTML(); }
+  catch(err){ toast("build failed"); return; }
+  btn.disabled = true;
+  var original = btn.textContent;
+  btn.textContent = "zipping…";
+
+  loadJSZip().then(function(JSZip){
+    var zip = new JSZip();
+    var folder = zip.folder("mlllosvn-osint");
+    folder.file("index.html", html);
+    folder.file("README.md", README);
+    return zip.generateAsync({type:"blob", compression:"DEFLATE"});
+  }).then(function(blob){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mlllosvn-osint.zip";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    toast("zip ready · unzip and upload");
+  }).catch(function(){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+    a.download = "index.html";
+    a.click();
+    toast("zip blocked, index.html instead");
+  }).then(function(){
+    btn.disabled = false; btn.textContent = original;
+  });
+});
+
+route();
+})();
+</script>
+</body>
+</html>
